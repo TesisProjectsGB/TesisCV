@@ -43,7 +43,7 @@ export class ExperienciaComponent implements OnInit {
   readonly separatorKeysCodes: number[] = [ENTER, COMMA];
   logros: Logro[] = [];
   funcionesArray: Funcion[] = [];
-
+  requiredDescripcion =false;
   constructor(private dataFormularioService: DataFormularioService, private languageService: LanguageService) {
     this.selectedLanguage = this.languageService.language; // Establece el idioma predeterminado
     this.languageSubscription = this.languageService.languageTexts$.subscribe(languageTexts => {
@@ -55,6 +55,7 @@ export class ExperienciaComponent implements OnInit {
   }
 
   guardarExperiencia(form: NgForm): void {
+    this.requiredDescripcion = false;
     if (this.puesto && this.empresa && this.fechaInicio && this.fechaFin && this.descripciones.length > 0) { // && this.logros.length !== 0 && this.funcionesArray.length !== 0
       const nuevaExperiencia: PeriodicElement = {
         puesto: this.puesto,
@@ -78,6 +79,18 @@ export class ExperienciaComponent implements OnInit {
       })
       this.resetFormulario(form);
     } else {
+      if ((!this.descripciones || this.descripciones.length === 0) && this.puesto && this.empresa && this.fechaInicio && this.fechaFin) {
+      this.requiredDescripcion = true;
+      Swal.fire({
+        icon: 'error',
+        title: this.languageTexts.alerta,
+        text: this.languageTexts.addDescription
+      });
+      return;
+      }else if(this.descripciones.length > 0){
+        this.requiredDescripcion = false;
+      }
+
       Swal.fire({
         icon: 'error',
         title: 'Error',
@@ -159,6 +172,7 @@ export class ExperienciaComponent implements OnInit {
     if (this.descripcion && this.descripcion.trim() !== '') {
       this.descripciones.push(this.descripcion.trim());
       this.descripcion = '';
+      this.requiredDescripcion=false;
     }
   }
   

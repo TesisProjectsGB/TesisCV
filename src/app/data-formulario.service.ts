@@ -188,7 +188,7 @@ export class DataFormularioService {
   private actualizarEstadoArreglos() {
     this.tieneEstudios = this.estudios.length > 0;
     this.tieneConocimientos = this.conocimientos.length > 0;
-    this.tieneExperiencias = this.experiencias.length > 0
+    this.tieneExperiencias = this.experiencias.length > 0;
     this.tieneCursos = this.cursos.length > 0;
     this.tieneIdiomas = this.idiomas.length > 0;
     this.tieneSkills = this.skills.length > 0;

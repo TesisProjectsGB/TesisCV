@@ -61,29 +61,33 @@
 
         <!-- TEXTAREA BONITO -->
         <mat-form-field class="campo-full" appearance="outline">
-          <mat-label>{{languageTexts.descripcionInd}}</mat-label>
+          <mat-label>{{languageTexts.descripcionInd}}*</mat-label>
           <textarea
             matInput
             rows="4"
             placeholder="{{languageTexts.descripcion}}"
             [(ngModel)]="descripcion"
             name="descripcion"
-            required
           ></textarea>
           <mat-hint class="hint-grande">
            {{languageTexts.descripcionLaboralplaceholder}}
           </mat-hint>
         </mat-form-field>
+        <!-- Mensaje de error manual, debajo del mat-hint -->
+      <div *ngIf="requiredDescripcion" class="mensaje-error">
+        {{languageTexts.obligatorio}}
+      </div>
 
         <!-- BOTÓN DE AGREGAR -->
         <div class="contenedor-boton">
           <button
+            [disabled]="!descripcion || !descripcion.trim()"
             mat-raised-button
             color="primary"
             type="button"
             (click)="agregarDescripcion()"
           >
-            + {{languageTexts.btnDescripcionLaboral}}
+            + {{languageTexts.btnDescripcionLaboral+'*'}}
           </button>
         </div>
 
@@ -91,7 +95,7 @@
         <div *ngIf="descripciones.length > 0" class="lista-descripciones">
 
           <div class="titulo-lista">
-            Descripciones agregadas
+             {{languageTexts.titleTableDescription}}
           </div>
 
           <ul>
@@ -115,7 +119,9 @@
       </div>
       <button mat-raised-button color="primary" class="boton" type="submit">{{ languageTexts.guardarExp }}</button>
     </form>
-
+    <label class="experience-instruction">
+      Por favor, guarda la experiencia una vez que hayas completado todos los campos obligatorios (*).
+    </label>
     <div class="example-container mat-elevation-z8">
         <table mat-table [dataSource]="dataSource">
 

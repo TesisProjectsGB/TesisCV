@@ -108,6 +108,8 @@ interface LanguageText {
   objetivo:string,
   educacion:string,
   aptitudes:string,
+  titleTableDescription:string,
+  addDescription:string
   // Agrega más claves y valores según sea necesario para otros elementos de la interfaz de usuario
 }
 
@@ -254,7 +256,9 @@ export class LanguageService {
       formato2:"Format 2",
       objetivo:"OBJECTIVE",
       educacion:"EDUCATION",
-      aptitudes:"SKILLS"
+      aptitudes:"SKILLS",
+      titleTableDescription:"Descriptions added",
+      addDescription:"Debes agregar al menos una descripción para poder guardar la experiencia laboral"
       // Agrega más claves y valores según sea necesario para otros elementos de la interfaz de usuario en inglés
     },
     es: {
@@ -388,7 +392,9 @@ export class LanguageService {
       formato2:"Formato 2",
       objetivo:"OBJETIVO",
       educacion:"EDUCACIÓN",
-      aptitudes:"APTITUDES"
+      aptitudes:"APTITUDES",
+      titleTableDescription:"Descripciones agregadas",
+      addDescription:"Debes agregar al menos una descripción para poder guardar la experiencia laboral"
     }
     // Agrega más idiomas según sea necesario
   };
