@@ -109,7 +109,8 @@ interface LanguageText {
   educacion:string,
   aptitudes:string,
   titleTableDescription:string,
-  addDescription:string
+  addDescription:string,
+  introDescripcion:string,
   // Agrega más claves y valores según sea necesario para otros elementos de la interfaz de usuario
 }
 
@@ -258,7 +259,8 @@ export class LanguageService {
       educacion:"EDUCATION",
       aptitudes:"SKILLS",
       titleTableDescription:"Descriptions added",
-      addDescription:"Debes agregar al menos una descripción para poder guardar la experiencia laboral"
+      addDescription:"You must add at least one description to save the work experience.",
+      introDescripcion:"Please save the experience once you have completed all required fields (*)."
       // Agrega más claves y valores según sea necesario para otros elementos de la interfaz de usuario en inglés
     },
     es: {
@@ -394,7 +396,8 @@ export class LanguageService {
       educacion:"EDUCACIÓN",
       aptitudes:"APTITUDES",
       titleTableDescription:"Descripciones agregadas",
-      addDescription:"Debes agregar al menos una descripción para poder guardar la experiencia laboral"
+      addDescription:"Debes agregar al menos una descripción para poder guardar la experiencia laboral",
+      introDescripcion:"Por favor, guarda la experiencia una vez que hayas completado todos los campos obligatorios (*)."
     }
     // Agrega más idiomas según sea necesario
   };
